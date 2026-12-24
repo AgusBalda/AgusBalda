@@ -1,32 +1,47 @@
 # Agustín Baldassari
 
-**Desarrollador Full Stack · Java, Spring Boot y TypeScript**  
-Córdoba, Argentina · [Portfolio y demos interactivas](https://agustinbaldassari.com/) · [Contacto](mailto:agustibaldassari@gmail.com)
+**Desarrollador Full Stack · Java, Spring Boot, Angular y React**  
+Córdoba, Argentina · [Portfolio](https://agustinbaldassari.com/) · [Contacto](mailto:agustibaldassari@gmail.com)
 
-Desde 2021 trabajo como desarrollador freelance. Construyo aplicaciones de gestión con Java, Spring Boot, Angular y React. Me interesa lo que pasa después de que alguien hace clic en «Publicar» o «Reservar». ¿Cómo sabe si se confirmó la operación? ¿Qué ocurre si se corta la conexión y vuelve a intentarlo?
+Desde 2021 desarrollo aplicaciones web para clientes. Antes de diseñar una pantalla, me interesa entender qué necesita resolver la persona que va a usarla. En mi trabajo en facturación y posventa aprendí cuánto importa poder reconstruir qué pasó con un pedido cuando algo sale mal.
 
-## Proyectos
+[Explorar una publicación de producto](https://agustinbaldassari.com/#/proyectos/commercehub/demo) · [Seguir un pedido](https://agustinbaldassari.com/#/proyectos/logitrack/demo) · [Leer el caso de reservas](#reservas)
 
-### La Playa del Festival · Reservas y control de ingreso
+<a id="reservas"></a>
+## La Playa del Festival · Reservas y control de ingreso
 
-Desarrollé y puse en producción una aplicación para gestionar reservas de estacionamiento por fecha. El personal puede buscar un vehículo por patente y registrar su ingreso. El diseño contempla la conectividad intermitente durante el evento y la necesidad de evitar registros duplicados.
+Desarrollé y puse en producción un sistema para un estacionamiento privado en Jesús María. Permite reservar por fecha, buscar vehículos por patente y registrar ingresos y cobros.
 
-### CommerceHub · Proyecto académico en desarrollo
+### ¿Qué pasa si dos teléfonos registran el mismo ingreso sin señal?
 
-Trabajo en un sistema que reúne productos, stock y publicaciones con React y una API en Java y Spring Boot. Probé la integración con Mercado Libre con un proveedor simulado. Podés [leer el caso técnico](https://agustinbaldassari.com/#/proyectos/commercehub) y [probar una publicación en la demo](https://agustinbaldassari.com/#/proyectos/commercehub/demo) con datos de ejemplo.
+Para una nueva versión trabajé en la sincronización de los registros de acceso. El desafío era detectar un duplicado sin frenar el resto de la fila ni contabilizar dos veces una operación.
 
-### Otras demos
+| En el ensayo con datos ficticios | Resultado observado |
+| --- | --- |
+| Dos teléfonos guardaron 21 registros sin conexión. | Al sincronizar, 20 pasaron a caja como pendientes de cobro. |
+| Uno de los registros repetía un ingreso. | Quedó separado para revisión. Los demás pudieron procesarse. |
+| Se volvió a enviar el lote. | Los importes se mantuvieron sin cambios. |
 
-Con datos de ejemplo, [ContaFlow](https://agustinbaldassari.com/#/proyectos/contaflow/demo) organiza movimientos y saldos, [LogiTrack](https://agustinbaldassari.com/#/proyectos/logitrack/demo) vincula pedidos con reservas de stock y [AccessCore](https://agustinbaldassari.com/#/proyectos/accesscore/demo) permite explorar cambios de permisos.
+La distinción entre **ingreso registrado** y **pago confirmado** permite revisar lo que falta cobrar. El ensayo se realizó en un entorno de prueba y no representa operaciones de clientes.
 
-### SANAR · Desarrollo web
+## CommerceHub · Proyecto académico en desarrollo
 
-Construí una experiencia web que conecta escenas mediante animaciones. Trabajé en la navegación desde celulares y preparé el despliegue con Docker.
+Trabajo en un catálogo que reúne productos, stock y publicaciones. La interfaz usa React y TypeScript, y la API está desarrollada en Java con Spring Boot. Probé la integración con Mercado Libre mediante un proveedor simulado.
 
-## Herramientas
+[Decisiones de arquitectura](https://agustinbaldassari.com/#/proyectos/commercehub) · [Demo con datos de ejemplo](https://agustinbaldassari.com/#/proyectos/commercehub/demo)
 
-- **Backend y datos** · Java, Spring Boot, Node.js, Express, SQL y PostgreSQL.
+## Más ejemplos de mi trabajo
+
+- [LogiTrack](https://agustinbaldassari.com/#/proyectos/logitrack/demo) · Cómo vincular un pedido con la reserva de stock y el seguimiento de la entrega.
+- [ContaFlow](https://agustinbaldassari.com/#/proyectos/contaflow/demo) · Cómo pasar del saldo general al detalle de movimientos y cuentas pendientes.
+- [AccessCore](https://agustinbaldassari.com/#/proyectos/accesscore/demo) · Cómo revisar permisos y consultar cambios de acceso.
+
+Las tres demos funcionan con datos de ejemplo. En otro proyecto, **SANAR**, trabajé en la navegación móvil, las transiciones entre escenas y el despliegue con Docker.
+
+## Formación y herramientas
+
+Estudio la Tecnicatura Universitaria en Programación en la UTN, Facultad Regional Córdoba.
+
+- **Backend y bases de datos** · Java, Spring Boot, Node.js, Express, SQL y PostgreSQL.
 - **Frontend** · TypeScript, Angular y React.
-- **Pruebas y despliegue** · Jest, Git, Docker y Nginx.
-
-Estudio la Tecnicatura Universitaria en Programación en la UTN, Facultad Regional Córdoba. Mi experiencia previa en facturación, coordinación de envíos y atención posventa me ayuda a diseñar aplicaciones para quienes realizan esas tareas todos los días.
+- **Pruebas y despliegue** · Jest, Playwright, Git, Docker y Nginx.
